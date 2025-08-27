@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>웅촌중학교 출석부 대시보드</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-gray-900 py-8 px-4">
+
+  <!-- 헤더 -->
+  <div class="max-w-6xl mx-auto bg-amber-100 rounded-2xl shadow p-6 relative">
+    <h1 class="text-3xl font-extrabold text-center text-gray-900 tracking-tight mb-3">
+      웅촌중학교 2025학년도 2학기 학급별 전자 출석부
+    </h1>
+    <p class="text-center text-gray-700">- 월별 시트 바로가기 및 출결 서류 생성 -</p>
+    <div class="absolute right-4 top-4">
+      <span class="bg-amber-400 text-white font-black px-3 py-1 rounded-xl shadow">ATTEND</span>
+    </div>
+  </div>
+
+  <!-- 컨텐츠 -->
+  <div class="max-w-6xl mx-auto mt-6 space-y-8">
+
+    <!-- 출결 서류 생성 섹션 (새로 추가) -->
+    <div class="bg-white rounded-2xl shadow-lg border-4 border-teal-300 p-6">
+      <h2 class="text-2xl font-bold text-teal-800 mb-4 border-b-2 border-teal-200 pb-2">
+        출결 서류 일괄 생성
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+        <!-- 학급 선택 -->
+        <div>
+          <label for="class-select" class="block text-sm font-medium text-gray-700 mb-1">학급 선택</label>
+          <select id="class-select" class="w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500">
+            <option value="1-1">1학년 1반</option>
+            <option value="2-1">2학년 1반</option>
+            <option value="3-1">3학년 1반</option>
+            <option value="3-2">3학년 2반</option>
+          </select>
+        </div>
+        <!-- 월 선택 -->
+        <div>
+          <label for="month-select" class="block text-sm font-medium text-gray-700 mb-1">월 선택</label>
+          <select id="month-select" class="w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500">
+            <option value="8">8월</option>
+            <option value="9">9월</option>
+            <option value="10">10월</option>
+            <option value="11">11월</option>
+            <option value="12">12월</option>
+            <option value="1">1월</option>
+          </select>
+        </div>
+        <!-- 실행 버튼 -->
+        <button id="generate-docs-btn" class="w-full bg-teal-600 text-white font-bold py-2 px-4 rounded-md hover:bg-teal-700 transition duration-300 flex items-center justify-center">
+          <svg id="icon-default" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd" />
+          </svg>
+          <svg id="icon-loading" class="animate-spin h-5 w-5 mr-2 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+          <span id="btn-text">출결 서류 생성</span>
+        </button>
+      </div>
+      <!-- 결과 표시 영역 -->
+      <div id="result-area" class="mt-4 p-4 bg-gray-50 rounded-md border hidden">
+        <h3 class="font-bold text-gray-800 mb-2">생성된 서류 목록:</h3>
+        <ul id="file-list" class="list-disc list-inside space-y-1"></ul>
+      </div>
+    </div>
+
+    <!-- 학급 카드 섹션 -->
+    <div class="rounded-full border-4 border-slate-300 bg-white text-slate-700 shadow px-6 py-3 text-sm">
+      원하는 학급 카드에서 <span class="font-semibold">월</span> 버튼을 클릭해 스프레드시트로 이동하세요. (새 창)
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- 1학년 1반 -->
+      <div class="bg-white rounded-2xl shadow border-4 border-blue-200 overflow-hidden">
+        <div class="px-4 py-3 bg-blue-600 text-white font-bold flex items-center justify-between">
+          <span>1학년 1반</span>
+          <span class="text-xs opacity-90">G1-C1</span>
+        </div>
+        <div class="p-4">
+          <div class="grid grid-cols-3 gap-2">
+            <a class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-blue-500 text-white font-semibold hover:bg-blue-600"
+               href="https://docs.google.com/spreadsheets/d/1Xc_VRVjtAVhEFfvIP8qxI4NUYm5BEdUX6I713uY_jeM/edit#gid=1191250372" target="_blank">8월</a>
+            <a class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-blue-500 text-white font-semibold hover:bg-blue-600"
+               href="https://docs.google.com/spreadsheets/d/1Xc_VRVjtAVhEFfvIP8qxI4NUYm5BEdUX6I713uY_jeM/edit#gid=1978090407" target="_blank">9월</a>
+            <a class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-blue-500 text-white font-semibold hover:bg-blue-600"
+               href="https://docs.google.com/spreadsheets/d/1Xc_VRVjtAVhEFfvIP8qxI4NUYm5BEdUX6I713uY_jeM/edit#gid=589174287" target="_blank">10월</a>
+            <a class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-blue-500 text-white font-semibold hover:bg-blue-600"
+               href="https://docs.google.com/spreadsheets/d/1Xc_VRVjtAVhEFfvIP8qxI4NUYm5BEdUX6I713uY_jeM/edit#gid=1670497280" target="_blank">11월</a>
+            <a class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-blue-500 text-white font-semibold hover:bg-blue-600"
+               href="https://docs.google.com/spreadsheets/d/1Xc_VRVjtAVhEFfvIP8qxI4NUYm5BEdUX6I713uY_jeM/edit#gid=485855332" target="_blank">12월</a>
+            <a class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-blue-500 text-white font-semibold hover:bg-blue-600"
+               href="https://docs.google.com/spreadsheets/d/1Xc_VRVjtAVhEFfvIP8qxI4NUYm5BEdUX6I713uY_jeM/edit#gid=1979806144" target="_blank">1월</a>
+          </div>
+          <div class="mt-3 flex justify-end">
+            <a class="px-4 py-2 rounded-lg bg-emerald-600 text-white font-bold hover:bg-emerald-700"
+               href="https://docs.google.com/spreadsheets/d/1Xc_VRVjtAVhEFfvIP8qxI4NUYm5BEdUX6I713uY_jeM/edit#gid=통계GID" target="_blank">출결 통계</a>
+          </div>
+        </div>
+      </div>
+      <!-- 2학년 1반 -->
+      <div class="bg-white rounded-2xl shadow border-4 border-purple-200 overflow-hidden">
+        <div class="px-4 py-3 bg-purple-600 text-white font-bold flex items-center justify-between">
+          <span>2학년 1반</span>
+          <span class="text-xs opacity-90">G2-C1</span>
+        </div>
+        <div class="p-4">
+          <div class="grid grid-cols-3 gap-2">
+             <a class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-purple-500 text-white font-semibold hover:bg-purple-600"
+               href="https://docs.google.com/spreadsheets/d/1IIPh7KZo9_m4pf5odOGAXqgs3_isQHbfUssVAUa1Fns/edit#gid=1191250372" target="_blank">8월</a>
+            <a class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-purple-500 text-white font-semibold hover:bg-purple-600"
+               href="https://docs.google.com/spreadsheets/d/1IIPh7KZo9_m4pf5odOGAXqgs3_isQHbfUssVAUa1Fns/edit#gid=1978090407" target="_blank">9월</a>
+            <a class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-purple-500 text-white font-semibold hover:bg-purple-600"
+               href="https://docs.google.com/spreadsheets/d/1IIPh7KZo9_m4pf5odOGAXqgs3_isQHbfUssVAUa1Fns/edit#gid=589174287" target="_blank">10월</a>
+            <a class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-purple-500 text-white font-semibold hover:bg-purple-600"
+               href="https://docs.google.com/spreadsheets/d/1IIPh7KZo9_m4pf5odOGAXqgs3_isQHbfUssVAUa1Fns/edit#gid=1670497280" target="_blank">11월</a>
+            <a class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-purple-500 text-white font-semibold hover:bg-purple-600"
+               href="https://docs.google.com/spreadsheets/d/1IIPh7KZo9_m4pf5odOGAXqgs3_isQHbfUssVAUa1Fns/edit#gid=485855332" target="_blank">12월</a>
+            <a class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-purple-500 text-white font-semibold hover:bg-purple-600"
+               href="https://docs.google.com/spreadsheets/d/1IIPh7KZo9_m4pf5odOGAXqgs3_isQHbfUssVAUa1Fns/edit#gid=1979806144" target="_blank">1월</a>
+          </div>
+          <div class="mt-3 flex justify-end">
+            <a class="px-4 py-2 rounded-lg bg-emerald-600 text-white font-bold hover:bg-emerald-700"
+               href="https://docs.google.com/spreadsheets/d/1IIPh7KZo9_m4pf5odOGAXqgs3_isQHbfUssVAUa1Fns/edit#gid=통계GID" target="_blank">출결 통계</a>
+          </div>
+        </div>
+      </div>
+      <!-- 3학년 1반 -->
+      <div class="bg-white rounded-2xl shadow border-4 border-orange-200 overflow-hidden">
+        <div class="px-4 py-3 bg-orange-500 text-white font-bold flex items-center justify-between">
+          <span>3학년 1반</span>
+          <span class="text-xs opacity-90">G3-C1</span>
+        </div>
+        <div class="p-4">
+          <div class="grid grid-cols-3 gap-2">
+            <a class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-orange-500 text-white font-semibold hover:bg-orange-600"
+               href="https://docs.google.com/spreadsheets/d/1RCndQg-wx4dSp_8Kc3eO5MiihO-HHPGihLo-G5JRZJg/edit#gid=1191250372" target="_blank">8월</a>
+            <a class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-orange-500 text-white font-semibold hover:bg-orange-600"
+               href="https://docs.google.com/spreadsheets/d/1RCndQg-wx4dSp_8Kc3eO5MiihO-HHPGihLo-G5JRZJg/edit#gid=1978090407" target="_blank">9월</a>
+            <a class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-orange-500 text-white font-semibold hover:bg-orange-600"
+               href="https://docs.google.com/spreadsheets/d/1RCndQg-wx4dSp_8Kc3eO5MiihO-HHPGihLo-G5JRZJg/edit#gid=589174287" target="_blank">10월</a>
+            <a class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-orange-500 text-white font-semibold hover:bg-orange-600"
+               href="https://docs.google.com/spreadsheets/d/1RCndQg-wx4dSp_8Kc3eO5MiihO-HHPGihLo-G5JRZJg/edit#gid=1670497280" target="_blank">11월</a>
+            <a class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-orange-500 text-white font-semibold hover:bg-orange-600"
+               href="https://docs.google.com/spreadsheets/d/1RCndQg-wx4dSp_8Kc3eO5MiihO-HHPGihLo-G5JRZJg/edit#gid=485855332" target="_blank">12월</a>
+            <a class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-orange-500 text-white font-semibold hover:bg-orange-600"
+               href="https://docs.google.com/spreadsheets/d/1RCndQg-wx4dSp_8Kc3eO5MiihO-HHPGihLo-G5JRZJg/edit#gid=1979806144" target="_blank">1월</a>
+          </div>
+          <div class="mt-3 flex justify-end">
+            <a class="px-4 py-2 rounded-lg bg-emerald-600 text-white font-bold hover:bg-emerald-700"
+               href="https://docs.google.com/spreadsheets/d/1RCndQg-wx4dSp_8Kc3eO5MiihO-HHPGihLo-G5JRZJg/edit#gid=통계GID" target="_blank">출결 통계</a>
+          </div>
+        </div>
+      </div>
+      <!-- 3학년 2반 -->
+      <div class="bg-white rounded-2xl shadow border-4 border-rose-200 overflow-hidden">
+        <div class="px-4 py-3 bg-rose-600 text-white font-bold flex items-center justify-between">
+          <span>3학년 2반</span>
+          <span class="text-xs opacity-90">G3-C2</span>
+        </div>
+        <div class="p-4">
+          <div class="grid grid-cols-3 gap-2">
+            <a class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-rose-600 text-white font-semibold hover:bg-rose-700"
+               href="https://docs.google.com/spreadsheets/d/1FedQjhU7Uec0w2MdlyNJ2mYBZrAE59fQ7PCI_DFrSnk/edit#gid=1191250372" target="_blank">8월</a>
+            <a class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-rose-600 text-white font-semibold hover:bg-rose-700"
+               href="https://docs.google.com/spreadsheets/d/1FedQjhU7Uec0w2MdlyNJ2mYBZrAE59fQ7PCI_DFrSnk/edit#gid=1978090407" target="_blank">9월</a>
+            <a class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-rose-600 text-white font-semibold hover:bg-rose-700"
+               href="https://docs.google.com/spreadsheets/d/1FedQjhU7Uec0w2MdlyNJ2mYBZrAE59fQ7PCI_DFrSnk/edit#gid=589174287" target="_blank">10월</a>
+            <a class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-rose-600 text-white font-semibold hover:bg-rose-700"
+               href="https://docs.google.com/spreadsheets/d/1FedQjhU7Uec0w2MdlyNJ2mYBZrAE59fQ7PCI_DFrSnk/edit#gid=1670497280" target="_blank">11월</a>
+            <a class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-rose-600 text-white font-semibold hover:bg-rose-700"
+               href="https://docs.google.com/spreadsheets/d/1FedQjhU7Uec0w2MdlyNJ2mYBZrAE59fQ7PCI_DFrSnk/edit#gid=485855332" target="_blank">12월</a>
+            <a class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-rose-600 text-white font-semibold hover:bg-rose-700"
+               href="https://docs.google.com/spreadsheets/d/1FedQjhU7Uec0w2MdlyNJ2mYBZrAE59fQ7PCI_DFrSnk/edit#gid=1979806144" target="_blank">1월</a>
+          </div>
+          <div class="mt-3 flex justify-end">
+            <a class="px-4 py-2 rounded-lg bg-emerald-600 text-white font-bold hover:bg-emerald-700"
+               href="https://docs.google.com/spreadsheets/d/1FedQjhU7Uec0w2MdlyNJ2mYBZrAE59fQ7PCI_DFrSnk/edit#gid=통계GID" target="_blank">출결 통계</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-right text-gray-500 text-sm pt-4">@웅촌중학교 전자출석부 시스템</div>
+  </div>
+  
+  <script>
+    // --- 설정 영역 ---
+    // Apps Script 안내서 1단계에서 배포하고 복사한 URL을 여기에 붙여넣으세요.
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmUzCuGBOxl4V73X4y8EI50uHp-yp-H10BRjDpmfVsqUOaAwxASz8ecI2hKxDrxsYS/exec';
+
+    // --- DOM 요소 가져오기 ---
+    const classSelect = document.getElementById('class-select');
+    const monthSelect = document.getElementById('month-select');
+    const generateBtn = document.getElementById('generate-docs-btn');
+    const resultArea = document.getElementById('result-area');
+    const fileList = document.getElementById('file-list');
+    const btnText = document.getElementById('btn-text');
+    const iconDefault = document.getElementById('icon-default');
+    const iconLoading = document.getElementById('icon-loading');
+
+    // --- 이벤트 리스너 ---
+    generateBtn.addEventListener('click', () => {
+      if (SCRIPT_URL.includes('여기에')) {
+        alert('스크립트 URL이 설정되지 않았습니다. HTML 파일을 확인해주세요.');
+        return;
+      }
+
+      const selectedClass = classSelect.value;
+      const selectedMonth = monthSelect.value;
+      
+      const [grade, classNum] = selectedClass.split('-');
+
+      // UI를 로딩 상태로 변경
+      setLoading(true);
+
+      // Apps Script에 데이터 요청
+      fetch(`${SCRIPT_URL}?grade=${grade}&classNum=${classNum}&month=${selectedMonth}`)
+        .then(response => response.json())
+        .then(data => {
+          setLoading(false);
+          displayResults(data);
+        })
+        .catch(error => {
+          setLoading(false);
+          console.error('Error:', error);
+          displayError(error.toString());
+        });
+    });
+
+    // --- UI 함수 ---
+    function setLoading(isLoading) {
+      generateBtn.disabled = isLoading;
+      iconDefault.classList.toggle('hidden', isLoading);
+      iconLoading.classList.toggle('hidden', !isLoading);
+      btnText.textContent = isLoading ? '서류 생성 중...' : '출결 서류 생성';
+      resultArea.classList.add('hidden');
+      fileList.innerHTML = '';
+    }
+
+    function displayResults(data) {
+      resultArea.classList.remove('hidden');
+      if (data.success) {
+        if (data.files.length > 0) {
+          data.files.forEach(file => {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = file.url;
+            a.textContent = file.name;
+            a.target = '_blank';
+            a.className = 'text-blue-600 hover:underline hover:text-blue-800';
+            li.appendChild(a);
+            fileList.appendChild(li);
+          });
+        } else {
+          fileList.innerHTML = '<li>해당 월에 생성할 출결 서류가 없습니다.</li>';
+        }
+      } else {
+        displayError(data.message);
+      }
+    }
+
+    function displayError(message) {
+      resultArea.classList.remove('hidden');
+      fileList.innerHTML = `<li class="text-red-600 font-semibold">오류가 발생했습니다: ${message}</li>`;
+    }
+  </script>
+</body>
+</html>
